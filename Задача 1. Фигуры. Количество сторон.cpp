@@ -5,63 +5,54 @@
 
 class Figure
 {
-	int A = 0;
-	int B = 3;
-	int C = 4;
-
+	std::string stringFigure;
+	int sidesCount;
 public:
-	void numberSidesFigure()
+	
+	Figure(std::string stringFigure, int sidesCount)
 	{
-		std::cout << A;
+		this->stringFigure = stringFigure;
+		this->sidesCount = sidesCount;
 	}
-
-	void numberSidesTriangle()
+	
+	void getSidesFigure() const
 	{
-		std::cout << B;
-	}
-	void numberSidesQuadrilateral()
-	{
-		std::cout << C;
+		std::cout << stringFigure << " : " << sidesCount << std::endl;
 	}
 };
 
 class Triangle : public Figure
 {
-	public:
-	void getTriangle()
-	{
-		numberSidesTriangle();
-	}
+	std::string stringTriangle;
+	int sidesTriangle;
+public:
+	using Figure::Figure;
+	
 };
 
 class Quadrilateral : public Figure
 {
-	public:
-	void getQuadrilateral()
-	{
-		numberSidesQuadrilateral();
-	}
+	std::string stringQuadrilateral;
+    int sidesQuadrilateral;
+public:
+	using Figure::Figure;
 };
 
 
 int main(int argc, char** argv)
 {
 	std::cout << "Number of sides:" << std::endl;
-	Figure figure;
-	std::cout << "Figure: ";
-	figure.numberSidesFigure();
-	std::cout << std::endl;
+	Figure figure ("Figure", 0);
+	figure.getSidesFigure();
+	
 
-    Triangle triangle;
-	std::cout << "Triangle: ";
-	triangle.numberSidesTriangle();
-	std::cout << std::endl;
+	Triangle triangle ("Triangle", 3);
+	triangle.getSidesFigure();
+	
 
-	Quadrilateral quadrilateral;
-	std::cout << "Quadrilateral: ";
-	quadrilateral.numberSidesQuadrilateral();
-	std::cout << std::endl;
-
+	Quadrilateral quadrilateral ("Quadrilateral", 4);
+	quadrilateral.getSidesFigure();
+		
 	return EXIT_SUCCESS;
 }
 
